@@ -164,6 +164,32 @@
     }).join('');
   }
 
+  function renderApps() {
+    if (!el('appsGrid')) return;
+    el('appsGrid').innerHTML = C.apps.map(function (app, i) {
+      var num = ('0' + (i + 1)).slice(-2);
+      return (
+        '<div class="app-card-wrap" data-reveal>' +
+          '<a class="app-card" href="' + esc(app.url) + '" target="_blank" rel="noopener" data-hover>' +
+            '<span class="app-card__glyph" aria-hidden="true">' + esc(app.name.charAt(0).toUpperCase()) + '</span>' +
+            '<div class="app-card__top">' +
+              '<span class="app-card__num" aria-hidden="true">' + num + '</span>' +
+              '<span class="app-card__arrow" aria-hidden="true">↗</span>' +
+            '</div>' +
+            '<div class="app-card__body">' +
+              '<h3 class="app-card__name">' + esc(app.name) + '</h3>' +
+              '<p class="app-card__desc">' + esc(app.description) + '</p>' +
+            '</div>' +
+            '<div class="app-card__foot">' +
+              '<span class="app-card__domain">' + esc(app.domain) + '</span>' +
+              '<span class="app-card__cta">Open app <span aria-hidden="true">→</span></span>' +
+            '</div>' +
+          '</a>' +
+        '</div>'
+      );
+    }).join('');
+  }
+
   function renderOss() {
     if (!el('ossGrid')) return;
     el('ossGrid').innerHTML = C.openSource.map(function (repo) {
@@ -364,6 +390,7 @@
   renderBeyond();
   renderWriting();
   renderProducts();
+  renderApps();
   renderOss();
   renderCerts();
   renderQuotes();
