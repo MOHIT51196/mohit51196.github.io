@@ -271,10 +271,9 @@
           '<span class="t-head">' + esc(app.name) + '</span>'
         );
         print('    ' + app.description);
-        printHTML('    ' + link(app.url, app.domain, true));
+        printHTML('    ' + link(app.url, app.url, true));
         blank();
       });
-      printHTML(link(ROOT + 'apps/index.html', 'Open the apps page', false), 't-dim');
     },
   });
 
@@ -504,6 +503,9 @@
         print(target.desc);
         return;
       }
+      // On short screens a full help dump auto-scrolls past its first entries.
+      // Keep the help heading and the first commands (including `apps`) in view.
+      var helpAnchor = screen.lastElementChild;
       print('Available commands', 't-head');
       blank();
       var names = Object.keys(REGISTRY).filter(function (n) { return !REGISTRY[n].hidden; }).sort();
@@ -519,6 +521,13 @@
       }).join('  '), 't-dim');
       blank();
       print('Tab completes commands and arguments · try: apps, blogs, read 1, banner', 't-dim');
+      if (helpAnchor) {
+        var screenTop = screen.getBoundingClientRect().top;
+        var anchorTop = helpAnchor.getBoundingClientRect().top;
+        var anchorOffset = anchorTop - screenTop + screen.scrollTop;
+        var maxScroll = screen.scrollHeight - screen.clientHeight;
+        if (anchorOffset < maxScroll) screen.scrollTop = anchorOffset;
+      }
     },
   });
 
