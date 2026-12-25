@@ -16,7 +16,8 @@ A fully static, multi-page portfolio with an editorial light theme — paper, in
 ## Features
 
 - **3D hero & system anatomy** — WebGL scenes via Three.js with CSS fallbacks when WebGL is unavailable
-- **Terminal mode** — press `` ` `` or the `>_` nav control for Tab autocomplete, ghost suggestions, history, and an in-shell article pager (`help`, `blogs`, `read 1`, `banner`, `sudo hire-me`)
+- **Terminal mode** — press `` ` `` or the `>_` nav control for Tab autocomplete, ghost suggestions, history, and an in-shell article pager (`help`, `apps`, `blogs`, `read 1`, `banner`, `sudo hire-me`)
+- **Apps directory** — a dedicated apps page with a featured **Quire** card linking to `quire.mohitmalhotra.in`
 - **Versioned blog** — Medium export → committed JSON corpus → generated article pages (no scheduled fetch)
 - **Accessible by default** — `prefers-reduced-motion`, focus-trapped terminal dialog, touch-aware cursor
 
@@ -41,6 +42,7 @@ A fully static, multi-page portfolio with an editorial light theme — paper, in
 | `index.html` | 3D hero, double stack ticker, about story, testimonials, contact CTA |
 | `work.html` | Products built (Celigo, Barco, AgVa, Reclancers), exploded 3D microservice view, open source contributions |
 | `journey.html` | Experience and certifications |
+| `apps/index.html` | App directory, currently featuring Quire |
 | `blog/index.html` | Essay index with search and tag filters |
 | `blog/<slug>.html` | Full articles with “Read on Medium” links |
 | `contact.html` | Email, socials, availability |
@@ -120,6 +122,9 @@ Articles are version-controlled. There is no periodic fetch workflow.
 ├── work.html                   # products + exploded 3D view + OSS contributions
 ├── journey.html                # experience + certifications
 ├── contact.html                # contact
+├── apps/
+│   ├── index.html              # app directory, currently featuring Quire
+│   └── aura/                   # Aura Studio legal pages
 ├── blog/
 │   ├── index.html              # listing (search + tag filters)
 │   └── <slug>.html             # generated article pages

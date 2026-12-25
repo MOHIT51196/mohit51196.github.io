@@ -20,8 +20,8 @@
   if (!C) return;
 
   var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Article/blog pages live one level down; adjust generated links.
-  var ROOT = /\/blog\//.test(window.location.pathname) ? '../' : '';
+  // Blog and apps pages live one level down; adjust generated links.
+  var ROOT = /\/blog\/|\/apps\//.test(window.location.pathname) ? '../' : '';
   var IS_FILE = window.location.protocol === 'file:';
 
   var PROMPT = 'mohit@portfolio:~$';
@@ -169,6 +169,7 @@
     ls: 'blogs',
     experience: 'xp',
     projects: 'oss',
+    app: 'apps',
     recommendations: 'recs',
     social: 'socials',
     quit: 'exit',
@@ -257,6 +258,23 @@
         printHTML('    ' + link(repo.url, repo.url, true));
         blank();
       });
+    },
+  });
+
+  cmd('apps', {
+    desc: 'Apps built by Mohit',
+    usage: 'apps',
+    run: function () {
+      C.apps.forEach(function (app, i) {
+        printHTML(
+          '<span class="t-dim">' + pad(('0' + (i + 1)).slice(-2), 4) + '</span>' +
+          '<span class="t-head">' + esc(app.name) + '</span>'
+        );
+        print('    ' + app.description);
+        printHTML('    ' + link(app.url, app.domain, true));
+        blank();
+      });
+      printHTML(link(ROOT + 'apps/index.html', 'Open the apps page', false), 't-dim');
     },
   });
 
@@ -500,7 +518,7 @@
         return a + '→' + ALIASES[a];
       }).join('  '), 't-dim');
       blank();
-      print('Tab completes commands and arguments · try: blogs, read 1, banner', 't-dim');
+      print('Tab completes commands and arguments · try: apps, blogs, read 1, banner', 't-dim');
     },
   });
 

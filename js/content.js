@@ -174,6 +174,16 @@ window.CONTENT = {
     },
   ],
 
+  /* ---------- Apps (Apps page + terminal) ---------- */
+  apps: [
+    {
+      name: 'Quire',
+      description: 'Free, open-source advanced PDF editing tool.',
+      domain: 'quire.mohitmalhotra.in',
+      url: 'https://quire.mohitmalhotra.in/',
+    },
+  ],
+
   /* ---------- Open source contributions ---------- */
   openSource: [
     {
